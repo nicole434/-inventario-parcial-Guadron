@@ -55,12 +55,34 @@ export function useInventario() {
     }
   }
 
+  // R5: actualizar
+  async function cambiar(id, delta) {
+    const actual = items.find((i) => i.id === id)
+    if (!actual) return
+    const cantidad = Math.max(0, actual.cantidad + delta)
+    if (cantidad === actual.cantidad) return
+    setErrorAccion(null)
+    try {
+      const res = await fetch(`${API}/api/productos/${id}/`, {
+        method: 'PATCH',
+        headers: CABECERAS,
+        body: JSON.stringify({ cantidad }),
+      })
+      const datos = await res.json()
+      if (!res.ok) {
+        setErrorAccion(mensajeDe(datos))
+        return
+      }
+      setItems((prev) => prev.map((i) => (i.id === id ? datos : i)))
+    } catch {
+      setErrorAccion('No se pudo conectar con el servidor.')
+    }
+  }
+
   const total = items.reduce((suma, i) => suma + i.cantidad, 0)
 
-  // Temporales: se reemplazan en R5 y R6
-  const cambiar = () => {}
+  // Temporal: se reemplaza en R6
   const vaciar = () => {}
 
   return { items, cargando, error, errorAccion, agregar, cambiar, vaciar, total }
 }
-
