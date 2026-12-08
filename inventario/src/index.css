@@ -1,0 +1,25 @@
+:root {
+  --utla-granate: #6D222E;
+  --utla-granate-oscuro: #561A24;
+  --utla-azul: #003153;
+}
+
+.bg-utla {
+  background-color: var(--utla-granate);
+}
+
+.text-utla {
+  color: var(--utla-granate);
+}
+
+.btn-utla {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--utla-granate);
+  --bs-btn-border-color: var(--utla-granate);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--utla-granate-oscuro);
+  --bs-btn-hover-border-color: var(--utla-granate-oscuro);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--utla-granate-oscuro);
+  --bs-btn-active-border-color: var(--utla-granate-oscuro);
+}
